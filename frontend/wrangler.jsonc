@@ -1,0 +1,24 @@
+// Cloudflare Workers config for the Sufra frontend (Next.js through the OpenNext adapter).
+// Docs: https://opennext.js.org/cloudflare  ·  Deploy guide: ../docs/CLOUDFLARE.md
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "sufra",
+  "main": ".open-next/worker.js",
+  "compatibility_date": "2026-12-01",
+  "compatibility_flags": ["nodejs_compat", "global_fetch_strictly_public"],
+  "assets": {
+    "directory": ".open-next/assets",
+    "binding": "ASSETS"
+  },
+  // ISR revalidation calls the worker itself; the name must equal "name" above
+  "services": [{ "binding": "WORKER_SELF_REFERENCE", "service": "sufra" }],
+  // ISR / SSG cache. Create it once:  npx wrangler kv namespace create sufra-cache
+  // then paste the printed id below (an id is not a secret).
+  "kv_namespaces": [{ "binding": "NEXT_INC_CACHE_KV", "id": "PASTE_YOUR_KV_NAMESPACE_ID_HERE" }],
+  // Queue that regenerates ISR pages in the background (SQLite Durable Object: works on the free plan)
+  "durable_objects": {
+    "bindings": [{ "name": "NEXT_CACHE_DO_QUEUE", "class_name": "DOQueueHandler" }]
+  },
+  "migrations": [{ "tag": "v1", "new_sqlite_classes": ["DOQueueHandler"] }],
+  "observability": { "enabled": true }
+}

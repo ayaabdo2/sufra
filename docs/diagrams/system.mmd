@@ -1,0 +1,34 @@
+flowchart LR
+  classDef shared fill:#ffffff,stroke:#5d6b62,color:#14201a
+  classDef m fill:#fff3c4,stroke:#8a6300,color:#14201a
+  FE[Next.js frontend<br/>Vercel]:::shared -->|HTTPS, SSE,<br/>long polling, WebSockets| GW[API Gateway<br/>Render]:::shared
+  GW --> AUTH[auth-service]:::shared
+  subgraph M1[Member 1 · SSE]
+    RES[restaurants]:::m
+    MEN[menus]:::m
+  end
+  subgraph M2[Member 2 · long polling]
+    CAR[carts]:::m
+    ORD[orders]:::m
+  end
+  subgraph M3[Member 3 · webhooks]
+    PAY[payments]:::m
+    WAL[wallet]:::m
+  end
+  subgraph M4[Member 4 · WebSockets map]
+    DEL[delivery]:::m
+    TRK[tracking]:::m
+  end
+  subgraph M5[Member 5 · short polling]
+    REV[reviews]:::m
+    RAT[ratings]:::m
+  end
+  subgraph M6[Member 6 · WebSockets chat]
+    SUP[support]:::m
+    CHT[chat]:::m
+  end
+  subgraph M7[Member 7 · SSE]
+    NOT[notifications]:::m
+    PRO[promotions]:::m
+  end
+  GW --> M1 & M2 & M3 & M4 & M5 & M6 & M7

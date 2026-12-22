@@ -1,0 +1,20 @@
+flowchart LR
+  classDef mine fill:#e5372a,stroke:#7a1610,color:#ffffff,font-weight:bold
+  classDef mate fill:#e3f1e5,stroke:#2f6b3a,color:#14201a
+  classDef ext fill:#e1edf8,stroke:#3b82c4,color:#14201a
+  classDef shared fill:#ffffff,stroke:#5d6b62,color:#14201a
+  FE[Next.js frontend<br/>Vercel]:::shared
+  GW[API Gateway<br/>Render]:::shared
+  AUTH[Auth Service]:::shared
+  GW --> AUTH
+  RESTAURANTS[restaurants-service<br/>Member 1]:::mine
+  MENUS[menus-service<br/>Member 1]:::mine
+  FE -->|HTTPS + SSE| GW
+  GW -->|REST + SSE| RESTAURANTS
+  GW --> MENUS
+  RESTAURANTS --> RDB[(sufra_restaurants)]
+  MENUS --> MDB[(sufra_menus)]
+  ORDERS[orders-service<br/>Member 2]:::mate -->|kitchen load +1/-1| RESTAURANTS
+  ORDERS -->|price quote, sales| MENUS
+  CARTS[carts-service<br/>Member 2]:::mate -->|dish + restaurant| MENUS
+  RATINGS[ratings-service<br/>Member 5]:::mate -->|new average| RESTAURANTS

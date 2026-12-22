@@ -1,0 +1,45 @@
+@import "tailwindcss";
+
+/* Sufra — light, appetising, Cairo street-food palette */
+@theme {
+  --color-paper: #f3f5ef;      /* sage-tinted page */
+  --color-card: #ffffff;
+  --color-ink: #14201a;        /* text */
+  --color-muted: #5d6b62;
+  --color-line: #dde3d6;
+  --color-tomato: #e5372a;     /* main action */
+  --color-tomato-dark: #c22a1f;
+  --color-molokhia: #2f6b3a;   /* open / success */
+  --color-mustard: #f2b705;    /* busy / highlight */
+  --color-nile: #3b82c4;       /* the river on the map */
+  --font-display: "Bricolage Grotesque", system-ui, sans-serif;
+  --font-sans: "Figtree", system-ui, sans-serif;
+}
+
+html { background: var(--color-paper); color: var(--color-ink); }
+body { font-family: var(--font-sans); font-size: 16px; line-height: 1.55; min-height: 100vh; }
+h1, h2, h3, .display { font-family: var(--font-display); letter-spacing: -0.02em; line-height: 1.05; }
+.num { font-variant-numeric: tabular-nums; }
+:focus-visible { outline: 3px solid var(--color-mustard); outline-offset: 2px; border-radius: 6px; }
+
+.btn { display:inline-flex; align-items:center; justify-content:center; gap:.5rem; border-radius:999px; padding:.6rem 1.15rem; font-weight:600; transition: background .15s, transform .05s; }
+.btn:active { transform: translateY(1px); }
+.btn:disabled { opacity:.45; cursor:not-allowed; }
+.btn-primary { background: var(--color-tomato); color: #fff; }
+.btn-primary:hover:not(:disabled) { background: var(--color-tomato-dark); }
+.btn-ghost { border: 1.5px solid var(--color-line); background: #fff; }
+.btn-ghost:hover:not(:disabled) { border-color: var(--color-ink); }
+.btn-dark { background: var(--color-ink); color: #fff; }
+.input { width:100%; background:#fff; border:1.5px solid var(--color-line); border-radius:.8rem; padding:.6rem .85rem; }
+.input:focus { outline:none; border-color: var(--color-ink); }
+.card { background:#fff; border:1px solid var(--color-line); border-radius:1.25rem; }
+.pill { display:inline-flex; align-items:center; gap:.35rem; border-radius:999px; padding:.15rem .6rem; font-size:.8rem; font-weight:600; }
+@keyframes pop { 0% { transform: scale(1); } 40% { transform: scale(1.35); } 100% { transform: scale(1); } }
+.pop { animation: pop .6s ease-out; }
+@keyframes ping-soft { 0% { r: 2.2; opacity: .6; } 100% { r: 5.5; opacity: 0; } }
+@keyframes flash-bg { from { background: #fff3c4; } to { background: transparent; } }
+.flash { animation: flash-bg 2s ease-out; }
+@media (prefers-reduced-motion: reduce) { .pop, .flash { animation: none; } }
+@keyframes breathe { 0%,100% { opacity: 1; } 50% { opacity: .35; } }
+.live-dot { animation: breathe 1.6s ease-in-out infinite; }
+@media (prefers-reduced-motion: reduce) { .live-dot, .pop { animation: none !important; } }

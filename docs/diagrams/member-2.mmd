@@ -1,0 +1,26 @@
+flowchart LR
+  classDef mine fill:#e5372a,stroke:#7a1610,color:#ffffff,font-weight:bold
+  classDef mate fill:#e3f1e5,stroke:#2f6b3a,color:#14201a
+  classDef ext fill:#e1edf8,stroke:#3b82c4,color:#14201a
+  classDef shared fill:#ffffff,stroke:#5d6b62,color:#14201a
+  FE[Next.js frontend<br/>Vercel]:::shared
+  GW[API Gateway<br/>Render]:::shared
+  AUTH[Auth Service]:::shared
+  GW --> AUTH
+  CARTS[carts-service<br/>Member 2]:::mine
+  ORDERS[orders-service<br/>Member 2]:::mine
+  FE -->|HTTPS + long polling| GW
+  GW --> CARTS
+  GW -->|REST + long polling| ORDERS
+  CARTS --> CDB[(sufra_carts)]
+  ORDERS --> ODB[(sufra_orders)]
+  ORDERS -->|cart| CARTS
+  CARTS -->|prices| MENUS[menus / restaurants<br/>Member 1]:::mate
+  ORDERS -->|quote, load| MENUS
+  CARTS -->|validate coupon| PROMO[promotions-service<br/>Member 7]:::mate
+  ORDERS -->|validate, redeem| PROMO
+  ORDERS -->|debit / refund, card intent| PAY[wallet / payments<br/>Member 3]:::mate
+  PAY -.->|signed webhook| ORDERS
+  ORDERS -->|zone, dispatch| DEL[delivery-service<br/>Member 4]:::mate
+  DEL -->|picked_up, delivered| ORDERS
+  ORDERS -->|status| NOTIF[notifications-service<br/>Member 7]:::mate

@@ -1,0 +1,25 @@
+{
+  "name": "sufra",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Sufra — food delivery platform. A service-oriented system: Next.js + API Gateway + Auth + 14 NestJS microservices (CS425 team project).",
+  "workspaces": [
+    "services/*"
+  ],
+  "scripts": {
+    "build": "npm run build --workspaces --if-present",
+    "dev": "node scripts/dev.mjs",
+    "start": "node scripts/dev.mjs --no-build",
+    "seed": "node scripts/seed.mjs",
+    "e2e": "node scripts/e2e.mjs",
+    "warmup": "node scripts/warmup.mjs",
+    "reset": "node scripts/reset.mjs",
+    "demo:live": "node scripts/live-demo.mjs"
+  },
+  "devDependencies": {
+    "socket.io-client": "^4.8.1"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}

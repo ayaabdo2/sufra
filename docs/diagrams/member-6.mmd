@@ -1,0 +1,21 @@
+flowchart LR
+  classDef mine fill:#e5372a,stroke:#7a1610,color:#ffffff,font-weight:bold
+  classDef mate fill:#e3f1e5,stroke:#2f6b3a,color:#14201a
+  classDef ext fill:#e1edf8,stroke:#3b82c4,color:#14201a
+  classDef shared fill:#ffffff,stroke:#5d6b62,color:#14201a
+  FE[Next.js frontend<br/>Vercel]:::shared
+  GW[API Gateway<br/>Render]:::shared
+  AUTH[Auth Service]:::shared
+  GW --> AUTH
+  SUPPORT[support-service<br/>Member 6]:::mine
+  CHAT[chat-service<br/>Member 6]:::mine
+  FE -->|HTTPS + WebSocket| GW
+  GW --> SUPPORT
+  GW -->|REST + /ws/support| CHAT
+  SUPPORT --> SDB[(sufra_support)]
+  CHAT --> CDB[(sufra_chat)]
+  SUPPORT -->|rooms, system lines| CHAT
+  CHAT -->|ticket access, first reply| SUPPORT
+  SUPPORT -->|order details| ORDERS[orders-service<br/>Member 2]:::mate
+  SUPPORT -->|refund| WALLET[wallet-service<br/>Member 3]:::mate
+  SUPPORT -->|ticket updates| NOTIF[notifications-service<br/>Member 7]:::mate

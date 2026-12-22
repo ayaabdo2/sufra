@@ -1,0 +1,23 @@
+flowchart LR
+  classDef mine fill:#e5372a,stroke:#7a1610,color:#ffffff,font-weight:bold
+  classDef mate fill:#e3f1e5,stroke:#2f6b3a,color:#14201a
+  classDef ext fill:#e1edf8,stroke:#3b82c4,color:#14201a
+  classDef shared fill:#ffffff,stroke:#5d6b62,color:#14201a
+  FE[Next.js frontend<br/>Vercel]:::shared
+  GW[API Gateway<br/>Render]:::shared
+  AUTH[Auth Service]:::shared
+  GW --> AUTH
+  PAYMENTS[payments-service<br/>Member 3]:::mine
+  WALLET[wallet-service<br/>Member 3]:::mine
+  FE -->|HTTPS| GW
+  GW --> PAYMENTS
+  GW --> WALLET
+  PAYMENTS --> PDB[(sufra_payments)]
+  WALLET --> WDB[(sufra_wallet)]
+  MOCK[MockPay provider<br/>simulated]:::ext -.->|signed webhook| PAYMENTS
+  WALLET -->|top-up intent| PAYMENTS
+  PAYMENTS -.->|signed webhook + retries| WALLET
+  ORDERS[orders-service<br/>Member 2]:::mate -->|card intent| PAYMENTS
+  PAYMENTS -.->|signed webhook + retries| ORDERS
+  ORDERS -->|debit / refund| WALLET
+  SUPPORT[support-service<br/>Member 6]:::mate -->|refund| WALLET

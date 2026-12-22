@@ -1,0 +1,526 @@
+# Render Blueprint: deploys the whole Sufra backend (gateway + auth + 14 microservices) in one go.
+# Render dashboard -> New -> Blueprint -> pick this repo, then fill MONGODB_URI and FRONTEND_URL (marked "sync: false").
+# Every service is a separate free web service with its own URL and its own MongoDB database (DB_NAME).
+# Service-to-service URLs are wired automatically with fromService -> RENDER_EXTERNAL_URL.
+
+envVarGroups:
+  - name: sufra-shared
+    envVars:
+      - key: MONGODB_URI   # MongoDB Atlas connection string, e.g. mongodb+srv://user:pass@cluster0.xxxx.mongodb.net/
+        sync: false
+      - key: JWT_SECRET
+        generateValue: true
+      - key: INTERNAL_API_KEY
+        generateValue: true
+      - key: WEBHOOK_SECRET
+        generateValue: true
+      - key: MOCKPAY_SECRET
+        generateValue: true
+      - key: NODE_VERSION
+        value: "22"
+
+services:
+  # Shared — api-gateway
+  - type: web
+    name: sufra-gateway
+    runtime: node
+    plan: free
+    region: frankfurt
+    buildCommand: npm ci --include=dev && npm run build -w services/api-gateway
+    startCommand: node services/api-gateway/dist/main.js
+    healthCheckPath: /health
+    buildFilter:
+      paths:
+        - services/api-gateway/**
+        - package-lock.json
+    envVars:
+      - fromGroup: sufra-shared
+      - key: AUTH_SERVICE_URL
+        fromService:
+          type: web
+          name: sufra-auth
+          envVarKey: RENDER_EXTERNAL_URL
+      - key: RESTAURANTS_SERVICE_URL
+        fromService:
+          type: web
+          name: sufra-restaurants
+          envVarKey: RENDER_EXTERNAL_URL
+      - key: MENUS_SERVICE_URL
+        fromService:
+          type: web
+          name: sufra-menus
+          envVarKey: RENDER_EXTERNAL_URL
+      - key: CARTS_SERVICE_URL
+        fromService:
+          type: web
+          name: sufra-carts
+          envVarKey: RENDER_EXTERNAL_URL
+      - key: ORDERS_SERVICE_URL
+        fromService:
+          type: web
+          name: sufra-orders
+          envVarKey: RENDER_EXTERNAL_URL
+      - key: PAYMENTS_SERVICE_URL
+        fromService:
+          type: web
+          name: sufra-payments
+          envVarKey: RENDER_EXTERNAL_URL
+      - key: WALLET_SERVICE_URL
+        fromService:
+          type: web
+          name: sufra-wallet
+          envVarKey: RENDER_EXTERNAL_URL
+      - key: DELIVERY_SERVICE_URL
+        fromService:
+          type: web
+          name: sufra-delivery
+          envVarKey: RENDER_EXTERNAL_URL
+      - key: TRACKING_SERVICE_URL
+        fromService:
+          type: web
+          name: sufra-tracking
+          envVarKey: RENDER_EXTERNAL_URL
+      - key: REVIEWS_SERVICE_URL
+        fromService:
+          type: web
+          name: sufra-reviews
+          envVarKey: RENDER_EXTERNAL_URL
+      - key: RATINGS_SERVICE_URL
+        fromService:
+          type: web
+          name: sufra-ratings
+          envVarKey: RENDER_EXTERNAL_URL
+      - key: SUPPORT_SERVICE_URL
+        fromService:
+          type: web
+          name: sufra-support
+          envVarKey: RENDER_EXTERNAL_URL
+      - key: CHAT_SERVICE_URL
+        fromService:
+          type: web
+          name: sufra-chat
+          envVarKey: RENDER_EXTERNAL_URL
+      - key: NOTIFICATIONS_SERVICE_URL
+        fromService:
+          type: web
+          name: sufra-notifications
+          envVarKey: RENDER_EXTERNAL_URL
+      - key: PROMOTIONS_SERVICE_URL
+        fromService:
+          type: web
+          name: sufra-promotions
+          envVarKey: RENDER_EXTERNAL_URL
+
+  # Shared — auth-service
+  - type: web
+    name: sufra-auth
+    runtime: node
+    plan: free
+    region: frankfurt
+    buildCommand: npm ci --include=dev && npm run build -w services/auth-service
+    startCommand: node services/auth-service/dist/main.js
+    healthCheckPath: /health
+    buildFilter:
+      paths:
+        - services/auth-service/**
+        - package-lock.json
+    envVars:
+      - fromGroup: sufra-shared
+      - key: DB_NAME
+        value: sufra_auth
+
+  # Member 1 — restaurants-service
+  - type: web
+    name: sufra-restaurants
+    runtime: node
+    plan: free
+    region: frankfurt
+    buildCommand: npm ci --include=dev && npm run build -w services/restaurants-service
+    startCommand: node services/restaurants-service/dist/main.js
+    healthCheckPath: /health
+    buildFilter:
+      paths:
+        - services/restaurants-service/**
+        - package-lock.json
+    envVars:
+      - fromGroup: sufra-shared
+      - key: DB_NAME
+        value: sufra_restaurants
+
+  # Member 1 — menus-service
+  - type: web
+    name: sufra-menus
+    runtime: node
+    plan: free
+    region: frankfurt
+    buildCommand: npm ci --include=dev && npm run build -w services/menus-service
+    startCommand: node services/menus-service/dist/main.js
+    healthCheckPath: /health
+    buildFilter:
+      paths:
+        - services/menus-service/**
+        - package-lock.json
+    envVars:
+      - fromGroup: sufra-shared
+      - key: DB_NAME
+        value: sufra_menus
+
+  # Member 2 — carts-service
+  - type: web
+    name: sufra-carts
+    runtime: node
+    plan: free
+    region: frankfurt
+    buildCommand: npm ci --include=dev && npm run build -w services/carts-service
+    startCommand: node services/carts-service/dist/main.js
+    healthCheckPath: /health
+    buildFilter:
+      paths:
+        - services/carts-service/**
+        - package-lock.json
+    envVars:
+      - fromGroup: sufra-shared
+      - key: DB_NAME
+        value: sufra_carts
+      - key: MENUS_SERVICE_URL
+        fromService:
+          type: web
+          name: sufra-menus
+          envVarKey: RENDER_EXTERNAL_URL
+      - key: RESTAURANTS_SERVICE_URL
+        fromService:
+          type: web
+          name: sufra-restaurants
+          envVarKey: RENDER_EXTERNAL_URL
+      - key: PROMOTIONS_SERVICE_URL
+        fromService:
+          type: web
+          name: sufra-promotions
+          envVarKey: RENDER_EXTERNAL_URL
+
+  # Member 2 — orders-service
+  - type: web
+    name: sufra-orders
+    runtime: node
+    plan: free
+    region: frankfurt
+    buildCommand: npm ci --include=dev && npm run build -w services/orders-service
+    startCommand: node services/orders-service/dist/main.js
+    healthCheckPath: /health
+    buildFilter:
+      paths:
+        - services/orders-service/**
+        - package-lock.json
+    envVars:
+      - fromGroup: sufra-shared
+      - key: DB_NAME
+        value: sufra_orders
+      - key: CARTS_SERVICE_URL
+        fromService:
+          type: web
+          name: sufra-carts
+          envVarKey: RENDER_EXTERNAL_URL
+      - key: RESTAURANTS_SERVICE_URL
+        fromService:
+          type: web
+          name: sufra-restaurants
+          envVarKey: RENDER_EXTERNAL_URL
+      - key: MENUS_SERVICE_URL
+        fromService:
+          type: web
+          name: sufra-menus
+          envVarKey: RENDER_EXTERNAL_URL
+      - key: PROMOTIONS_SERVICE_URL
+        fromService:
+          type: web
+          name: sufra-promotions
+          envVarKey: RENDER_EXTERNAL_URL
+      - key: PAYMENTS_SERVICE_URL
+        fromService:
+          type: web
+          name: sufra-payments
+          envVarKey: RENDER_EXTERNAL_URL
+      - key: WALLET_SERVICE_URL
+        fromService:
+          type: web
+          name: sufra-wallet
+          envVarKey: RENDER_EXTERNAL_URL
+      - key: DELIVERY_SERVICE_URL
+        fromService:
+          type: web
+          name: sufra-delivery
+          envVarKey: RENDER_EXTERNAL_URL
+      - key: NOTIFICATIONS_SERVICE_URL
+        fromService:
+          type: web
+          name: sufra-notifications
+          envVarKey: RENDER_EXTERNAL_URL
+
+  # Member 3 — payments-service
+  - type: web
+    name: sufra-payments
+    runtime: node
+    plan: free
+    region: frankfurt
+    buildCommand: npm ci --include=dev && npm run build -w services/payments-service
+    startCommand: node services/payments-service/dist/main.js
+    healthCheckPath: /health
+    buildFilter:
+      paths:
+        - services/payments-service/**
+        - package-lock.json
+    envVars:
+      - fromGroup: sufra-shared
+      - key: DB_NAME
+        value: sufra_payments
+      - key: GATEWAY_PUBLIC_URL
+        fromService:
+          type: web
+          name: sufra-gateway
+          envVarKey: RENDER_EXTERNAL_URL
+      - key: FRONTEND_URL   # your Vercel URL, e.g. https://sufra.vercel.app
+        sync: false
+
+  # Member 3 — wallet-service
+  - type: web
+    name: sufra-wallet
+    runtime: node
+    plan: free
+    region: frankfurt
+    buildCommand: npm ci --include=dev && npm run build -w services/wallet-service
+    startCommand: node services/wallet-service/dist/main.js
+    healthCheckPath: /health
+    buildFilter:
+      paths:
+        - services/wallet-service/**
+        - package-lock.json
+    envVars:
+      - fromGroup: sufra-shared
+      - key: DB_NAME
+        value: sufra_wallet
+      - key: PAYMENTS_SERVICE_URL
+        fromService:
+          type: web
+          name: sufra-payments
+          envVarKey: RENDER_EXTERNAL_URL
+
+  # Member 4 — delivery-service
+  - type: web
+    name: sufra-delivery
+    runtime: node
+    plan: free
+    region: frankfurt
+    buildCommand: npm ci --include=dev && npm run build -w services/delivery-service
+    startCommand: node services/delivery-service/dist/main.js
+    healthCheckPath: /health
+    buildFilter:
+      paths:
+        - services/delivery-service/**
+        - package-lock.json
+    envVars:
+      - fromGroup: sufra-shared
+      - key: DB_NAME
+        value: sufra_delivery
+      - key: ORDERS_SERVICE_URL
+        fromService:
+          type: web
+          name: sufra-orders
+          envVarKey: RENDER_EXTERNAL_URL
+      - key: TRACKING_SERVICE_URL
+        fromService:
+          type: web
+          name: sufra-tracking
+          envVarKey: RENDER_EXTERNAL_URL
+      - key: NOTIFICATIONS_SERVICE_URL
+        fromService:
+          type: web
+          name: sufra-notifications
+          envVarKey: RENDER_EXTERNAL_URL
+
+  # Member 4 — tracking-service
+  - type: web
+    name: sufra-tracking
+    runtime: node
+    plan: free
+    region: frankfurt
+    buildCommand: npm ci --include=dev && npm run build -w services/tracking-service
+    startCommand: node services/tracking-service/dist/main.js
+    healthCheckPath: /health
+    buildFilter:
+      paths:
+        - services/tracking-service/**
+        - package-lock.json
+    envVars:
+      - fromGroup: sufra-shared
+      - key: DB_NAME
+        value: sufra_tracking
+      - key: DELIVERY_SERVICE_URL
+        fromService:
+          type: web
+          name: sufra-delivery
+          envVarKey: RENDER_EXTERNAL_URL
+      - key: ORDERS_SERVICE_URL
+        fromService:
+          type: web
+          name: sufra-orders
+          envVarKey: RENDER_EXTERNAL_URL
+      - key: TRACKING_TICK_MS
+        value: "1000"
+
+  # Member 5 — reviews-service
+  - type: web
+    name: sufra-reviews
+    runtime: node
+    plan: free
+    region: frankfurt
+    buildCommand: npm ci --include=dev && npm run build -w services/reviews-service
+    startCommand: node services/reviews-service/dist/main.js
+    healthCheckPath: /health
+    buildFilter:
+      paths:
+        - services/reviews-service/**
+        - package-lock.json
+    envVars:
+      - fromGroup: sufra-shared
+      - key: DB_NAME
+        value: sufra_reviews
+      - key: ORDERS_SERVICE_URL
+        fromService:
+          type: web
+          name: sufra-orders
+          envVarKey: RENDER_EXTERNAL_URL
+      - key: RATINGS_SERVICE_URL
+        fromService:
+          type: web
+          name: sufra-ratings
+          envVarKey: RENDER_EXTERNAL_URL
+      - key: NOTIFICATIONS_SERVICE_URL
+        fromService:
+          type: web
+          name: sufra-notifications
+          envVarKey: RENDER_EXTERNAL_URL
+
+  # Member 5 — ratings-service
+  - type: web
+    name: sufra-ratings
+    runtime: node
+    plan: free
+    region: frankfurt
+    buildCommand: npm ci --include=dev && npm run build -w services/ratings-service
+    startCommand: node services/ratings-service/dist/main.js
+    healthCheckPath: /health
+    buildFilter:
+      paths:
+        - services/ratings-service/**
+        - package-lock.json
+    envVars:
+      - fromGroup: sufra-shared
+      - key: DB_NAME
+        value: sufra_ratings
+      - key: RESTAURANTS_SERVICE_URL
+        fromService:
+          type: web
+          name: sufra-restaurants
+          envVarKey: RENDER_EXTERNAL_URL
+
+  # Member 6 — support-service
+  - type: web
+    name: sufra-support
+    runtime: node
+    plan: free
+    region: frankfurt
+    buildCommand: npm ci --include=dev && npm run build -w services/support-service
+    startCommand: node services/support-service/dist/main.js
+    healthCheckPath: /health
+    buildFilter:
+      paths:
+        - services/support-service/**
+        - package-lock.json
+    envVars:
+      - fromGroup: sufra-shared
+      - key: DB_NAME
+        value: sufra_support
+      - key: ORDERS_SERVICE_URL
+        fromService:
+          type: web
+          name: sufra-orders
+          envVarKey: RENDER_EXTERNAL_URL
+      - key: CHAT_SERVICE_URL
+        fromService:
+          type: web
+          name: sufra-chat
+          envVarKey: RENDER_EXTERNAL_URL
+      - key: WALLET_SERVICE_URL
+        fromService:
+          type: web
+          name: sufra-wallet
+          envVarKey: RENDER_EXTERNAL_URL
+      - key: NOTIFICATIONS_SERVICE_URL
+        fromService:
+          type: web
+          name: sufra-notifications
+          envVarKey: RENDER_EXTERNAL_URL
+
+  # Member 6 — chat-service
+  - type: web
+    name: sufra-chat
+    runtime: node
+    plan: free
+    region: frankfurt
+    buildCommand: npm ci --include=dev && npm run build -w services/chat-service
+    startCommand: node services/chat-service/dist/main.js
+    healthCheckPath: /health
+    buildFilter:
+      paths:
+        - services/chat-service/**
+        - package-lock.json
+    envVars:
+      - fromGroup: sufra-shared
+      - key: DB_NAME
+        value: sufra_chat
+      - key: SUPPORT_SERVICE_URL
+        fromService:
+          type: web
+          name: sufra-support
+          envVarKey: RENDER_EXTERNAL_URL
+
+  # Member 7 — notifications-service
+  - type: web
+    name: sufra-notifications
+    runtime: node
+    plan: free
+    region: frankfurt
+    buildCommand: npm ci --include=dev && npm run build -w services/notifications-service
+    startCommand: node services/notifications-service/dist/main.js
+    healthCheckPath: /health
+    buildFilter:
+      paths:
+        - services/notifications-service/**
+        - package-lock.json
+    envVars:
+      - fromGroup: sufra-shared
+      - key: DB_NAME
+        value: sufra_notifications
+
+  # Member 7 — promotions-service
+  - type: web
+    name: sufra-promotions
+    runtime: node
+    plan: free
+    region: frankfurt
+    buildCommand: npm ci --include=dev && npm run build -w services/promotions-service
+    startCommand: node services/promotions-service/dist/main.js
+    healthCheckPath: /health
+    buildFilter:
+      paths:
+        - services/promotions-service/**
+        - package-lock.json
+    envVars:
+      - fromGroup: sufra-shared
+      - key: DB_NAME
+        value: sufra_promotions
+      - key: NOTIFICATIONS_SERVICE_URL
+        fromService:
+          type: web
+          name: sufra-notifications
+          envVarKey: RENDER_EXTERNAL_URL

@@ -1,0 +1,23 @@
+flowchart LR
+  classDef mine fill:#e5372a,stroke:#7a1610,color:#ffffff,font-weight:bold
+  classDef mate fill:#e3f1e5,stroke:#2f6b3a,color:#14201a
+  classDef ext fill:#e1edf8,stroke:#3b82c4,color:#14201a
+  classDef shared fill:#ffffff,stroke:#5d6b62,color:#14201a
+  FE[Next.js frontend<br/>Vercel]:::shared
+  GW[API Gateway<br/>Render]:::shared
+  AUTH[Auth Service]:::shared
+  GW --> AUTH
+  NOTIFICATIONS[notifications-service<br/>Member 7]:::mine
+  PROMOTIONS[promotions-service<br/>Member 7]:::mine
+  FE -->|HTTPS + SSE| GW
+  GW -->|REST + SSE| NOTIFICATIONS
+  GW --> PROMOTIONS
+  NOTIFICATIONS --> NDB[(sufra_notifications)]
+  PROMOTIONS --> PDB[(sufra_promotions)]
+  PROMOTIONS -->|announce offers| NOTIFICATIONS
+  CARTS[carts / orders<br/>Member 2]:::mate -->|validate, redeem| PROMOTIONS
+  CARTS -->|order status| NOTIFICATIONS
+  M3[payments / wallet<br/>Member 3]:::mate -->|payment events| NOTIFICATIONS
+  M4[delivery<br/>Member 4]:::mate -->|courier updates| NOTIFICATIONS
+  M5[reviews<br/>Member 5]:::mate -->|replies| NOTIFICATIONS
+  M6[support<br/>Member 6]:::mate -->|ticket updates| NOTIFICATIONS

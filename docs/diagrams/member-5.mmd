@@ -1,0 +1,20 @@
+flowchart LR
+  classDef mine fill:#e5372a,stroke:#7a1610,color:#ffffff,font-weight:bold
+  classDef mate fill:#e3f1e5,stroke:#2f6b3a,color:#14201a
+  classDef ext fill:#e1edf8,stroke:#3b82c4,color:#14201a
+  classDef shared fill:#ffffff,stroke:#5d6b62,color:#14201a
+  FE[Next.js frontend<br/>Vercel]:::shared
+  GW[API Gateway<br/>Render]:::shared
+  AUTH[Auth Service]:::shared
+  GW --> AUTH
+  REVIEWS[reviews-service<br/>Member 5]:::mine
+  RATINGS[ratings-service<br/>Member 5]:::mine
+  FE -->|HTTPS + short polling| GW
+  GW -->|REST + ETag| REVIEWS
+  GW -->|REST + ETag| RATINGS
+  REVIEWS --> RVDB[(sufra_reviews)]
+  RATINGS --> RTDB[(sufra_ratings)]
+  REVIEWS -->|verified buyer| ORDERS[orders-service<br/>Member 2]:::mate
+  REVIEWS -->|add rating| RATINGS
+  RATINGS -->|new average| REST[restaurants-service<br/>Member 1]:::mate
+  REVIEWS -->|reply notification| NOTIF[notifications-service<br/>Member 7]:::mate
