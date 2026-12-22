@@ -14,7 +14,7 @@
   "services": [{ "binding": "WORKER_SELF_REFERENCE", "service": "sufra" }],
   // ISR / SSG cache. Create it once:  npx wrangler kv namespace create sufra-cache
   // then paste the printed id below (an id is not a secret).
-  "kv_namespaces": [{ "binding": "NEXT_INC_CACHE_KV", "id": "PASTE_YOUR_KV_NAMESPACE_ID_HERE" }],
+  "kv_namespaces": [{ "binding": "NEXT_INC_CACHE_KV", "id": "bc6d5e41af50475fa7d3e02ef47e4a46" }],
   // Queue that regenerates ISR pages in the background (SQLite Durable Object: works on the free plan)
   "durable_objects": {
     "bindings": [{ "name": "NEXT_CACHE_DO_QUEUE", "class_name": "DOQueueHandler" }]
