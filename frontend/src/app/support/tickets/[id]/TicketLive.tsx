@@ -19,7 +19,7 @@ export function TicketLive({ initial }: { initial: any }) {
       <aside>
         <Link href="/support/tickets" className="text-muted hover:text-ink">← All tickets</Link>
         <p className="mt-3 text-muted">{t.code}, {t.categoryLabel}{t.priority === 'high' ? ', high priority' : ''}</p>
-        <h1 className="mt-1 text-4xl font-extrabold">{t.subject}</h1>
+        <h1 className="mt-1 text-4xl font-bold">{t.subject}</h1>
         {t.orderCode ? <p className="mt-2">About order <Link href={`/orders/${t.orderId}`} className="underline">{t.orderCode}</Link> from {t.restaurantName}</p> : null}
         <ol className="mt-6 space-y-3 border-l-2 border-line pl-5">
           {steps.map(([label, at]) => (

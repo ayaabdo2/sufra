@@ -10,6 +10,8 @@ import { useToast } from '@/components/Toasts';
 import { api } from '@/lib/api';
 import { useAuth } from '@/lib/auth';
 import { egp } from '@/lib/format';
+import { FoodImage } from '@/components/FoodImage';
+import { dishPhoto, restaurantPhoto } from '@/lib/photos';
 
 /** MEMBER 2 — CSR: the cart is private and changes with every tap, so it lives in the browser. */
 function Cart() {
@@ -61,13 +63,20 @@ function Cart() {
 
   return (
     <div className="grid gap-8 lg:grid-cols-[1fr_22rem]">
-      <section className="card p-6">
-        <p className="text-sm text-muted">From</p>
-        <Link href={`/restaurants/${cart.restaurant.slug}`} className="display text-3xl font-bold hover:text-tomato">{cart.restaurant.emoji} {cart.restaurant.name}</Link>
+      <section className="card overflow-hidden">
+        <div className="relative">
+          <FoodImage photo={restaurantPhoto(cart.restaurant.slug)} w={1000} h={300} className="h-28 w-full" />
+          <div className="absolute inset-0 bg-gradient-to-r from-black/70 to-black/10" />
+          <div className="absolute inset-y-0 left-6 flex flex-col justify-center text-white">
+            <p className="text-sm text-white/80">Your order from</p>
+            <Link href={`/restaurants/${cart.restaurant.slug}`} className="display text-[28px] font-bold hover:underline">{cart.restaurant.name}</Link>
+          </div>
+        </div>
+        <div className="p-6 pt-2">
         <ul className="mt-4 divide-y divide-line">
           {cart.items.map((l: any) => (
             <li key={l.menuItemId} className="flex items-center gap-3 py-3">
-              <span className="text-2xl">{l.emoji}</span>
+              <FoodImage photo={dishPhoto(l.name, cart.restaurant.slug)} w={160} h={160} className="h-14 w-14 shrink-0 rounded-xl" />
               <span className="flex-1 font-medium">{l.name}<span className="block text-sm text-muted">{egp(l.price)}</span></span>
               <button className="btn btn-ghost h-8 w-8 p-0" onClick={() => qty(l.menuItemId, l.qty - 1)} aria-label="One less">−</button>
               <span className="num w-5 text-center font-semibold">{l.qty}</span>
@@ -82,6 +91,7 @@ function Cart() {
         </div>
         {cart.couponCode ? <p className="mt-2 text-sm text-molokhia">{cart.couponCode}: {cart.couponTitle} <button className="ml-2 underline" onClick={async () => refresh(await api('/api/carts/me/coupon', { method: 'DELETE' }))}>remove</button></p> : null}
         {cart.couponError ? <p className="mt-2 text-sm text-tomato">{cart.couponError}</p> : null}
+      </div>
       </section>
       <aside className="card h-fit space-y-3 p-6">
         <dl className="space-y-1">
@@ -97,7 +107,7 @@ function Cart() {
         <input className="input" placeholder="Street, building, floor" value={form.address} onChange={(e) => setForm({ ...form, address: e.target.value })} />
         <input className="input" placeholder="Note for the restaurant (optional)" value={form.notes} onChange={(e) => setForm({ ...form, notes: e.target.value })} />
         <fieldset className="grid grid-cols-2 gap-2">
-          {[['wallet', `👛 Wallet${wallet !== null ? ` (${egp(wallet)})` : ''}`], ['card', '💳 Card']].map(([v, l]) => (
+          {[['wallet', `Wallet${wallet !== null ? ` (${egp(wallet)})` : ''}`], ['card', 'Card']].map(([v, l]) => (
             <label key={v} className={`cursor-pointer rounded-xl border p-3 text-sm ${form.paymentMethod === v ? 'border-ink bg-paper' : 'border-line'}`}>
               <input type="radio" className="sr-only" checked={form.paymentMethod === v} onChange={() => setForm({ ...form, paymentMethod: v })} />{l}
             </label>

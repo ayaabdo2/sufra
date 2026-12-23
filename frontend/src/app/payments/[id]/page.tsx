@@ -21,7 +21,7 @@ export default async function PaymentPage({ params }: { params: Promise<{ id: st
   const next = p.purpose === 'order' ? [`/orders/${p.referenceIds?.[0]}`, 'Follow my order'] : ['/wallet', 'Back to my wallet'];
   return (
     <div className="mx-auto max-w-3xl">
-      <p className={`display text-7xl font-extrabold ${tone}`}>{title}</p>
+      <p className={`display text-5xl font-bold ${tone}`}>{title}</p>
       <p className="mt-2 text-xl">{p.description}</p>
       <dl className="card mt-6 grid grid-cols-2 gap-4 p-5 sm:grid-cols-4">
         <div><dt className="text-sm text-muted">Amount</dt><dd className="num text-3xl font-bold">{egp(p.amount)}</dd></div>

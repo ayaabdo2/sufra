@@ -4,6 +4,9 @@ import { useEffect, useState } from 'react';
 import { useToast } from '@/components/Toasts';
 import { api } from '@/lib/api';
 import { clock, egp } from '@/lib/format';
+import { clean } from '@/lib/format';
+import { FoodImage } from '@/components/FoodImage';
+import { restaurantPhoto } from '@/lib/photos';
 
 const STEPS = [
   { key: 'placed', label: 'Sent' },
@@ -58,8 +61,9 @@ export function OrderTracker({ initial }: { initial: any }) {
   const at = (k: string) => order.history.find((h: any) => h.status === k)?.at;
   return (
     <div className="mx-auto max-w-3xl">
+      <FoodImage photo={restaurantPhoto(order.restaurantSlug)} w={1200} h={360} className="mb-6 h-40 w-full rounded-2xl" />
       <p className="text-muted">Order <b className="text-ink">{order.code}</b> from <Link href={`/restaurants/${order.restaurantSlug}`} className="font-semibold text-ink underline">{order.restaurantName}</Link></p>
-      <h1 className="mt-2 text-5xl font-extrabold">{order.statusText}</h1>
+      <h1 className="mt-2 text-[38px] font-bold">{clean(order.statusText)}</h1>
       {['cancelled', 'rejected', 'awaiting_payment'].includes(order.status) ? null : (
         <ol className="mt-8 grid grid-cols-6 gap-2">
           {STEPS.map((s, i) => (
@@ -72,14 +76,14 @@ export function OrderTracker({ initial }: { initial: any }) {
         </ol>
       )}
       {order.courier && order.status !== 'delivered' ? (
-        <Link href={`/track/${order.id}`} className="mt-8 flex items-center gap-4 rounded-2xl bg-ink p-5 text-white">
-          <span className="text-4xl">🛵</span>
+        <Link href={`/track/${order.id}`} className="mt-8 flex items-center gap-4 rounded-xl bg-ink p-5 text-white">
+          <span className="grid h-11 w-11 place-items-center rounded-lg bg-tomato text-white"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden><circle cx="5.5" cy="17.5" r="2.5"/><circle cx="18.5" cy="17.5" r="2.5"/><path d="M8 17.5h7l3-6h-4l-2-4H9m6 4-3 6"/></svg></span>
           <span className="flex-1"><b>{order.courier.name}</b> is your courier<span className="block text-sm opacity-80">Watch them move on the map in real time</span></span>
           <span className="btn btn-primary">Track live</span>
         </Link>
       ) : null}
       <div className="card mt-8 p-5">
-        <ul className="space-y-1">{order.items.map((l: any) => <li key={l.menuItemId} className="flex justify-between"><span>{l.emoji} {l.qty}× {l.name}</span><span className="num">{egp(l.price * l.qty)}</span></li>)}</ul>
+        <ul className="space-y-1">{order.items.map((l: any) => <li key={l.menuItemId} className="flex justify-between"><span><span className="num mr-1.5 text-muted">{l.qty}×</span>{l.name}</span><span className="num">{egp(l.price * l.qty)}</span></li>)}</ul>
         <div className="mt-3 space-y-1 border-t border-line pt-3 text-sm">
           <p className="flex justify-between"><span>Delivery</span><span>{egp(order.deliveryFee)}</span></p>
           {order.discount ? <p className="flex justify-between text-molokhia"><span>{order.couponCode}</span><span>−{egp(order.discount)}</span></p> : null}

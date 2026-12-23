@@ -8,6 +8,7 @@ import { RequireLogin } from '@/components/RequireLogin';
 import { useToast } from '@/components/Toasts';
 import { api } from '@/lib/api';
 import { timeAgo } from '@/lib/format';
+import { clean } from '@/lib/format';
 
 const CATEGORIES = [
   ['late', 'Late delivery'], ['missing_item', 'Missing item'], ['wrong_item', 'Wrong item'], ['quality', 'Food quality'], ['payment', 'Payment problem'], ['other', 'Something else'],
@@ -48,7 +49,7 @@ function Tickets() {
         <label className="block">Which order?
           <select className="input mt-1" value={f.orderId} onChange={set('orderId')}>
             <option value="">Not about an order</option>
-            {orders.map((o) => <option key={o.id} value={o.id}>{o.code}, {o.restaurantName} ({o.statusText})</option>)}
+            {orders.map((o) => <option key={o.id} value={o.id}>{o.code}, {o.restaurantName} ({clean(o.statusText)})</option>)}
           </select>
         </label>
         <fieldset>
@@ -69,7 +70,7 @@ function Tickets() {
             const [bg, fg, label] = STATUS[t.status];
             return (
               <li key={t.id}>
-                <Link href={`/support/tickets/${t.id}`} className="card flex items-center gap-4 p-4 hover:border-ink">
+                <Link href={`/support/tickets/${t.id}`} className="card flex items-center gap-4 p-4">
                   <span className="flex-1"><b>{t.subject}</b><span className="block text-sm text-muted">{t.code}, {t.categoryLabel}{t.orderCode ? `, order ${t.orderCode}` : ''}, {timeAgo(t.createdAt)}</span></span>
                   {t.refundAmount ? <span className="text-sm font-semibold text-molokhia">EGP {t.refundAmount} refunded</span> : null}
                   <span className="pill" style={{ background: bg, color: fg }}>{label}</span>

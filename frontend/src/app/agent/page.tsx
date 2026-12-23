@@ -50,7 +50,7 @@ function Desk() {
         <ul className="space-y-2">
           {queue.map((t) => (
             <li key={t.id}>
-              <button onClick={() => setSel(t)} className={`card w-full p-3 text-left hover:border-ink ${sel?.id === t.id ? 'border-ink' : ''}`}>
+              <button onClick={() => setSel(t)} className={`card w-full p-3 text-left ${sel?.id === t.id ? 'border-ink' : ''}`}>
                 <p className="flex items-center gap-2"><span className="h-2.5 w-2.5 rounded-full" style={{ background: PRIORITY[t.priority] }} /><b className="flex-1 truncate">{t.subject}</b><span className="text-xs text-muted">{t.code}</span></p>
                 <p className="mt-1 text-sm text-muted">{t.userName}, {t.categoryLabel}, {timeAgo(t.createdAt)}</p>
                 {t.status !== 'resolved' && t.slaMinutesLeft !== null ? (

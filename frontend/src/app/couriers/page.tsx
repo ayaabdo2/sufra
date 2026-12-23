@@ -7,7 +7,7 @@ export const revalidate = 30;
 export const metadata = { title: 'Our couriers' };
 
 const STATUS: Record<string, [string, string]> = { available: ['#e3f1e5', '#2f6b3a'], busy: ['#fff3c4', '#8a6300'], offline: ['#eceeea', '#5d6b62'] };
-const ICON: Record<string, string> = { bike: '🚲', motorbike: '🛵', car: '🚗' };
+const ICON: Record<string, string> = { bike: 'Bike', motorbike: 'Motorbike', car: 'Car' };
 
 export default async function CouriersPage() {
   const couriers = (await serverGet<any[]>('/api/delivery/couriers', { revalidate: 30 })) ?? [];
@@ -21,7 +21,7 @@ export default async function CouriersPage() {
         {couriers.map((c) => (
           <div key={c.id} className="card p-5">
             <div className="flex items-center gap-3">
-              <span className="grid h-12 w-12 place-items-center rounded-full text-2xl" style={{ background: `${c.color}22` }}>{ICON[c.vehicle]}</span>
+              <span className="display grid h-11 w-11 place-items-center rounded-lg text-base font-bold text-white" style={{ background: c.color }} title={ICON[c.vehicle]}>{c.name[0]}</span>
               <div><p className="font-semibold">{c.name}</p><p className="text-sm capitalize text-muted">{c.vehicle}</p></div>
             </div>
             <div className="mt-4 flex items-center justify-between">

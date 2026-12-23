@@ -13,8 +13,12 @@
   },
   "dependencies": {
     "@fontsource/bricolage-grotesque": "^5.2.5",
+    "@fontsource/cairo": "^5.3.1",
     "@fontsource/figtree": "^5.2.5",
+    "@fontsource/instrument-sans": "^5.3.1",
+    "@fontsource/schibsted-grotesk": "^5.3.1",
     "@opennextjs/cloudflare": "^1.21.2",
+    "framer-motion": "^15.0.3",
     "next": "^15.5.31",
     "react": "19.1.10",
     "react-dom": "19.1.10",

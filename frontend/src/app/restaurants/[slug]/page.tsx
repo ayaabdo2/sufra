@@ -4,6 +4,9 @@ import { RenderTag } from '@/components/RenderTag';
 import { CUISINE_LABEL } from '@/lib/format';
 import { serverGet } from '@/lib/server';
 import { LiveHeader, MenuItemButton } from './RestaurantLive';
+import { FoodImage } from '@/components/FoodImage';
+import { Stagger, StaggerItem } from '@/components/Motion';
+import { dishPhoto } from '@/lib/photos';
 
 /**
  * MEMBER 1 — SSR: the restaurant page is rendered on each request (current status, ETA and menu availability),
@@ -25,26 +28,34 @@ export default async function RestaurantPage({ params }: { params: Promise<{ slu
   return (
     <div>
       <LiveHeader initial={r} />
-      <div className="mt-8 grid gap-10 lg:grid-cols-[1fr_17rem]">
+      <div className="mt-10 grid gap-10 lg:grid-cols-[1fr_17rem]">
         <div className="space-y-8">
           {(menu ?? []).map((group) => (
             <section key={group.section}>
-              <h2 className="mb-3 text-2xl font-bold">{SECTION[group.section]}</h2>
-              <ul className="divide-y divide-line rounded-2xl border border-line bg-white">
+              <h2 className="mb-3 text-xl font-semibold">{SECTION[group.section]}</h2>
+              <Stagger className="grid gap-4 sm:grid-cols-2" gap={0.04}>
                 {group.items.map((i: any) => (
-                  <li key={i.id} className={`flex items-center gap-4 p-4 ${i.available ? '' : 'opacity-50'}`}>
-                    <span className="text-3xl">{i.emoji}</span>
-                    <span className="flex-1"><b>{i.name}</b>{i.popular ? <span className="pill ml-2 bg-[#fff3c4] text-[#8a6300]">Popular</span> : null}<span className="block text-sm text-muted">{i.description}</span></span>
-                    <span className="num font-semibold">{i.priceLabel}</span>
-                    <MenuItemButton item={i} restaurantName={r.name} disabled={!i.available || r.status === 'closed'} />
-                  </li>
+                  <StaggerItem key={i.id} className={i.available ? '' : 'opacity-50'}>
+                    <div className="group flex h-full gap-4 rounded-2xl bg-white p-3 ring-1 ring-line transition-shadow duration-300 hover:shadow-[0_16px_32px_-20px_rgba(15,23,40,.45)]">
+                      <div className="flex min-w-0 flex-1 flex-col py-1 pl-1">
+                        <b className="font-semibold leading-snug">{i.name}</b>
+                        {i.popular ? <span className="pill mt-1 w-fit bg-[#fdf1d8] text-[#9a6400]">Popular</span> : null}
+                        <span className="mt-1 line-clamp-2 text-[13px] text-muted">{i.description}</span>
+                        <span className="num mt-auto pt-2 font-semibold">{i.priceLabel}</span>
+                      </div>
+                      <div className="relative shrink-0">
+                        <FoodImage photo={dishPhoto(i.name, r.slug)} w={260} h={260} className="h-28 w-28 rounded-xl" zoom />
+                        <span className="absolute -bottom-2 -right-2"><MenuItemButton item={i} restaurantName={r.name} disabled={!i.available || r.status === 'closed'} /></span>
+                      </div>
+                    </div>
+                  </StaggerItem>
                 ))}
-              </ul>
+              </Stagger>
             </section>
           ))}
         </div>
         <aside className="space-y-4">
-          <div className="card p-5 text-sm">
+          <div className="card sticky top-24 space-y-1 p-5 text-sm">
             <p><b>Cuisine</b> {CUISINE_LABEL[r.cuisine]}</p>
             <p><b>Address</b> {r.address}, {r.area}</p>
             <p><b>Delivery fee</b> EGP {r.deliveryFee}</p>

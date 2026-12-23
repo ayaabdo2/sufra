@@ -23,7 +23,7 @@ export default async function ReviewsPage({ params }: { params: Promise<{ slug: 
   return (
     <div>
       <Link href={`/restaurants/${slug}`} className="text-muted hover:text-ink">← Back to {restaurant.name}</Link>
-      <h1 className="mt-2 text-5xl font-extrabold">{restaurant.emoji} {restaurant.name} reviews</h1>
+      <h1 className="mt-2 text-[38px] font-bold">{restaurant.name} reviews</h1>
       <ReviewsLive slug={slug} initialFeed={feed} initialSummary={summary} />
       <RenderTag mode="SSR" detail="then short polling (ETag)" owner="Member 5" />
     </div>

@@ -6,6 +6,7 @@ import { RenderTag } from '@/components/RenderTag';
 import { RequireLogin } from '@/components/RequireLogin';
 import { useToast } from '@/components/Toasts';
 import { api } from '@/lib/api';
+import { Mark } from '@/components/Mark';
 
 const EMPTY = { code: '', title: '', description: '', type: 'percent', value: 15, minOrder: 100, maxDiscount: 50, restaurantSlug: '', days: 3, usageLimit: '', emoji: '🎉', color: '#7c3aed', announce: true };
 
@@ -90,7 +91,7 @@ function Admin() {
       <ul className="space-y-3">
         {list.map((o) => (
           <li key={o.code} className={`card flex items-center gap-4 p-4 ${o.active ? '' : 'opacity-60'}`}>
-            <span className="grid h-12 w-12 place-items-center rounded-2xl text-2xl" style={{ background: o.color }}>{o.emoji}</span>
+            <Mark name={o.code} color={o.color} size={44} />
             <span className="flex-1"><Link href={`/offers/${o.code}`} className="font-mono font-bold underline">{o.code}</Link> <span className="text-muted">{o.title}</span><br /><span className="text-sm text-muted">{o.usedCount} used{o.usageLimit ? ` of ${o.usageLimit}` : ''}, {o.isLive ? `ends in ${o.endsIn}` : o.active ? 'not running' : 'paused'}</span></span>
             <button className="btn btn-ghost text-sm" onClick={() => flash(o.code)} disabled={!o.isLive}>Flash alert</button>
             <button className="btn btn-ghost text-sm" onClick={() => toggle(o)}>{o.active ? 'Pause' : 'Resume'}</button>

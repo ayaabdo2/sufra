@@ -1,7 +1,7 @@
 const STYLE: Record<string, [string, string, string]> = {
-  open: ['#e3f1e5', '#2f6b3a', 'Open'],
-  busy: ['#fff3c4', '#8a6300', 'Busy'],
-  closed: ['#eceeea', '#5d6b62', 'Closed'],
+  open: ['#e7f4ee', '#13795b', 'Open'],
+  busy: ['#fdf1d8', '#9a6400', 'Busy'],
+  closed: ['#eef0f3', '#5c6577', 'Closed'],
 };
 
 export function StatusPill({ status, className = '' }: { status: string; className?: string }) {

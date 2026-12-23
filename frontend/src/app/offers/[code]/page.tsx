@@ -33,11 +33,10 @@ export default async function OfferPage({ params }: { params: Promise<{ code: st
   return (
     <div className="mx-auto max-w-3xl">
       <Link href="/offers" className="text-muted hover:text-ink">← All offers</Link>
-      <div className="relative mt-4 overflow-hidden rounded-3xl p-10 text-white" style={{ background: o.color }}>
-        <span className="absolute -right-6 -top-10 text-[12rem] opacity-25" aria-hidden>{o.emoji}</span>
-        <h1 className="relative text-5xl font-extrabold">{o.title}</h1>
+      <div className="relative mt-4 overflow-hidden rounded-xl p-10 text-white" style={{ background: o.color }}>
+                <h1 className="relative text-4xl font-bold">{o.title}</h1>
         <p className="relative mt-3 text-xl opacity-90">{o.description}</p>
-        <p className="relative mt-8 inline-block rounded-xl border-2 border-dashed border-white/80 px-5 py-2 font-mono text-3xl font-bold tracking-widest">{o.code}</p>
+        <p className="relative mt-8 inline-block rounded-xl border border-dashed border-white/70 bg-white/10 px-5 py-2 font-mono text-2xl font-bold tracking-widest">{o.code}</p>
       </div>
       <ul className="mt-8 space-y-2 text-lg">{rules.map((r) => <li key={r as string} className="flex gap-3"><span className="text-molokhia">✓</span>{r}</li>)}</ul>
       <p className="mt-4 text-muted">Valid until {new Date(o.endsAt).toLocaleDateString('en-GB', { day: 'numeric', month: 'long', timeZone: 'Africa/Cairo' })}. Built at {new Date().toLocaleTimeString('en-GB', { timeZone: 'Africa/Cairo' })} Cairo time.</p>

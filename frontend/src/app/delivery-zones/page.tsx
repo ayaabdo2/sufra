@@ -15,7 +15,7 @@ export default async function ZonesPage() {
       <PageHeader title="Where we deliver" intro="Nine Cairo districts. The fee depends on your district; the time depends on how far the nearest courier is." />
       <div className="grid gap-8 lg:grid-cols-[1fr_1fr]">
         <div className="card aspect-square p-2"><CityMap /></div>
-        <ul className="divide-y divide-line self-start rounded-2xl border border-line bg-white">
+        <ul className="divide-y divide-line self-start rounded-xl border border-line bg-white">
           {zones.map((z) => (
             <li key={z.name} className="flex items-center gap-4 p-4">
               <span className="h-4 w-4 rounded-full" style={{ background: z.color }} />

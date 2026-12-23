@@ -37,9 +37,9 @@ function Wallet() {
   return (
     <div className="grid gap-10 md:grid-cols-[1fr_1.4fr]">
       <section>
-        <div className="rounded-3xl bg-molokhia p-6 text-white">
+        <div className="rounded-xl bg-molokhia p-6 text-white">
           <p className="opacity-80">Balance</p>
-          <p className="num display text-6xl font-extrabold">{wallet ? egp(wallet.balance) : '…'}</p>
+          <p className="num display text-[44px] font-bold">{wallet ? egp(wallet.balance) : '…'}</p>
           <p className="mt-2 text-sm opacity-80">Refunds from support land here instantly.</p>
         </div>
         <div className="card mt-6 p-5">
@@ -66,7 +66,7 @@ function Wallet() {
       </section>
       <section>
         <h2 className="mb-3 text-3xl font-bold">History</h2>
-        <ul className="divide-y divide-line rounded-2xl border border-line bg-white">
+        <ul className="divide-y divide-line rounded-xl border border-line bg-white">
           {txns.map((t) => (
             <li key={t.id} className="flex items-center gap-4 p-4">
               <span className={`grid h-10 w-10 place-items-center rounded-full text-lg ${t.type === 'credit' ? 'bg-[#e3f1e5]' : 'bg-paper'}`}>{t.type === 'credit' ? '↓' : '↑'}</span>

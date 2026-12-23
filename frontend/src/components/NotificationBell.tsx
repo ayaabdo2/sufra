@@ -44,12 +44,12 @@ export function NotificationBell() {
 
   if (!token) return null;
   return (
-    <Link href="/notifications" className="relative grid h-10 w-10 place-items-center rounded-full border border-line bg-white hover:border-ink" aria-label={`Notifications, ${unread} unread`} title={live ? 'Live notifications connected (SSE)' : 'Connecting…'}>
-      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" className={ring ? 'animate-bounce' : ''}>
+    <Link href="/notifications" className="relative grid h-9 w-9 place-items-center rounded-lg text-ink hover:bg-paper" aria-label={`Notifications, ${unread} unread`} title={live ? 'Live notifications connected (SSE)' : 'Connecting…'}>
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" className={ring ? 'pop' : ''}>
         <path d="M18 8a6 6 0 1 0-12 0c0 7-3 9-3 9h18s-3-2-3-9" /><path d="M13.7 21a2 2 0 0 1-3.4 0" />
       </svg>
-      {unread > 0 ? <span className="num absolute -right-1 -top-1 min-w-5 rounded-full bg-tomato px-1 text-center text-xs font-bold text-white">{unread > 99 ? '99+' : unread}</span> : null}
-      <span className={`absolute bottom-0 right-0 h-2.5 w-2.5 rounded-full border-2 border-white ${live ? 'bg-molokhia' : 'bg-line'}`} />
+      {unread > 0 ? <span className="num absolute -right-0.5 -top-0.5 grid h-4 min-w-4 place-items-center rounded-full bg-mustard px-1 text-[10px] font-bold text-ink">{unread > 99 ? '99+' : unread}</span> : null}
+      <span className={`absolute bottom-1 right-1 h-2 w-2 rounded-full border-2 border-white ${live ? 'bg-molokhia' : 'bg-line'}`} />
     </Link>
   );
 }

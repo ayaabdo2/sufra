@@ -38,7 +38,7 @@ function LoginForm() {
   return (
     <div className="mx-auto grid max-w-4xl gap-10 md:grid-cols-2">
       <div>
-        <h1 className="text-5xl font-extrabold">Log in</h1>
+        <h1 className="text-[38px] font-bold">Log in</h1>
         <form onSubmit={submit} className="mt-6 space-y-4">
           <label className="block">Email<input className="input mt-1" type="email" required value={email} onChange={(e) => setEmail(e.target.value)} autoComplete="email" /></label>
           <label className="block">Password<input className="input mt-1" type="password" required value={password} onChange={(e) => setPassword(e.target.value)} autoComplete="current-password" /></label>
@@ -47,12 +47,12 @@ function LoginForm() {
         </form>
         <p className="mt-4 text-muted">New to Sufra? <Link href="/register" className="text-tomato underline">Create an account</Link></p>
       </div>
-      <div className="rounded-3xl bg-white p-6 ring-1 ring-line">
+      <div className="rounded-xl bg-white p-6 ring-1 ring-line">
         <p className="display text-xl font-bold">Try a demo account</p>
         <p className="text-sm text-muted">Each role sees different pages.</p>
         <div className="mt-4 space-y-2">
           {DEMO.map((d) => (
-            <button key={d.email} className="flex w-full items-center justify-between rounded-2xl border border-line px-4 py-3 text-left hover:border-ink" onClick={(e) => submit(e, d)} disabled={busy}>
+            <button key={d.email} className="flex w-full items-center justify-between rounded-xl border border-line px-4 py-3 text-left" onClick={(e) => submit(e, d)} disabled={busy}>
               <span><b>{d.label}</b><span className="block text-sm text-muted">{d.hint}</span></span>
               <span className="text-xs text-muted">{d.email}</span>
             </button>

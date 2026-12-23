@@ -28,7 +28,7 @@ export default function RegisterPage() {
 
   return (
     <div className="mx-auto max-w-md">
-      <h1 className="text-5xl font-extrabold">Create your account</h1>
+      <h1 className="text-[38px] font-bold">Create your account</h1>
       <p className="mt-2 text-muted">New customers get EGP 300 in their wallet for the first orders.</p>
       <form onSubmit={submit} className="mt-6 space-y-4">
         <label className="block">Full name<input className="input mt-1" required minLength={2} value={form.name} onChange={set('name')} autoComplete="name" /></label>

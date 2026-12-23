@@ -23,12 +23,12 @@ export default async function SupportPage() {
         </div>
       </div>
       <aside className="space-y-4 lg:pt-28">
-        <div className="rounded-3xl bg-ink p-6 text-white">
+        <div className="rounded-xl bg-ink p-6 text-white">
           <p className="display text-2xl font-bold">Talk to a person</p>
           <p className="mt-2 opacity-80">Late, missing or wrong items are answered within 5 minutes. Refunds go straight to your wallet.</p>
           <Link href="/support/tickets" className="btn btn-primary mt-4">Open a ticket</Link>
         </div>
-        <Link href="/support/status" className="card block p-5 hover:border-ink"><b>Support status</b><span className="block text-muted">Open tickets and response times right now</span></Link>
+        <Link href="/support/status" className="card block p-5"><b>Support status</b><span className="block text-muted">Open tickets and response times right now</span></Link>
       </aside>
       <RenderTag mode="SSG" detail="built once" owner="Member 6" />
     </div>

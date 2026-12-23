@@ -15,9 +15,9 @@ export default async function PopularPage() {
     <div>
       <PageHeader title="Popular this week" intro="What Cairo ordered on Sufra in the last 7 days." />
       <dl className="mb-10 grid gap-6 sm:grid-cols-3">
-        <div className="card p-5"><dt className="text-muted">Orders</dt><dd className="display text-5xl font-extrabold">{p.ordersThisWeek}</dd></div>
-        <div className="card p-5"><dt className="text-muted">Delivered</dt><dd className="display text-5xl font-extrabold">{p.deliveredThisWeek}</dd></div>
-        <div className="card p-5"><dt className="text-muted">Average order to door</dt><dd className="display text-5xl font-extrabold">{p.averageDeliveryMinutes ? <>{p.averageDeliveryMinutes}<span className="text-xl"> min</span></> : '–'}</dd></div>
+        <div className="card p-5"><dt className="text-muted">Orders</dt><dd className="display text-5xl font-bold">{p.ordersThisWeek}</dd></div>
+        <div className="card p-5"><dt className="text-muted">Delivered</dt><dd className="display text-5xl font-bold">{p.deliveredThisWeek}</dd></div>
+        <div className="card p-5"><dt className="text-muted">Average order to door</dt><dd className="display text-5xl font-bold">{p.averageDeliveryMinutes ? <>{p.averageDeliveryMinutes}<span className="text-xl"> min</span></> : '–'}</dd></div>
       </dl>
       <div className="grid gap-10 lg:grid-cols-[1.4fr_1fr]">
         <section>
@@ -25,7 +25,7 @@ export default async function PopularPage() {
           <ul className="space-y-3">
             {p.topDishes.map((d: any) => (
               <li key={d.menuItemId}>
-                <div className="flex justify-between text-sm"><span>{d.emoji} <b>{d.name}</b> <span className="text-muted">· {d.restaurantName}</span></span><span className="num">{d.qty}</span></div>
+                <div className="flex justify-between text-sm"><span><b>{d.name}</b> <span className="text-muted">{d.restaurantName}</span></span><span className="num">{d.qty}</span></div>
                 <div className="mt-1 h-2.5 rounded-full bg-line"><div className="h-2.5 rounded-full bg-tomato" style={{ width: `${(d.qty / max) * 100}%` }} /></div>
               </li>
             ))}

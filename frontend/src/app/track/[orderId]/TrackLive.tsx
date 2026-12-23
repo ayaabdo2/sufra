@@ -64,7 +64,7 @@ export function TrackLive({ order, initialTrip, restaurants }: { order: any; ini
     <div className="grid gap-8 lg:grid-cols-[1.5fr_1fr]">
       <div className="card relative aspect-square overflow-hidden p-2">
         <CityMap
-          restaurants={restaurants.map((r) => ({ slug: r.slug, name: r.name, emoji: r.emoji, status: r.status, location: r.location }))}
+          restaurants={restaurants.map((r) => ({ slug: r.slug, name: r.name, status: r.status, location: r.location }))}
           couriers={trip.position ? [{ id: trip.courierId, name: trip.courierName, position: trip.position, color: trip.color, vehicle: trip.vehicle, label: trip.courierName?.split(' ')[0] }] : []}
           route={trip.route}
           trailIndex={trailIndex}
@@ -77,16 +77,16 @@ export function TrackLive({ order, initialTrip, restaurants }: { order: any; ini
       </div>
       <aside>
         <p className="text-muted">Order {order.code} from {order.restaurantName}</p>
-        <h1 className="mt-1 text-4xl font-extrabold">{title}</h1>
+        <h1 className="mt-1 text-4xl font-bold">{title}</h1>
         <p className="mt-2 text-lg text-muted">{sub}</p>
         {!done ? (
           <div className="mt-6 flex items-end gap-6">
-            <div><p className="text-sm text-muted">Arriving in</p><p className="num display text-5xl font-extrabold text-tomato">{fmt(trip.etaSeconds ?? 0)}</p></div>
+            <div><p className="text-sm text-muted">Arriving in</p><p className="num display text-5xl font-bold text-tomato">{fmt(trip.etaSeconds ?? 0)}</p></div>
             <div className="flex-1"><p className="text-sm text-muted">Trip</p><div className="mt-2 h-3 rounded-full bg-line"><div className="h-3 rounded-full bg-tomato transition-all" style={{ width: `${trip.progress ?? 0}%` }} /></div></div>
           </div>
         ) : null}
         <div className="card mt-6 flex items-center gap-4 p-4">
-          <span className="grid h-12 w-12 place-items-center rounded-full text-2xl" style={{ background: `${trip.color}22` }}>{trip.vehicle === 'car' ? '🚗' : trip.vehicle === 'bike' ? '🚲' : '🛵'}</span>
+          <span className="display grid h-12 w-12 place-items-center rounded-lg text-lg font-bold text-white" style={{ background: trip.color }}>{trip.courierName?.[0] ?? 'C'}</span>
           <div className="flex-1"><p className="font-semibold">{trip.courierName}</p><p className="text-sm text-muted">Your courier, by {trip.vehicle}</p></div>
         </div>
         <p className="mt-3 text-sm text-muted">Delivering to {order.area}{order.address ? `, ${order.address}` : ''}.</p>

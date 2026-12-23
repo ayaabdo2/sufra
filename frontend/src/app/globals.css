@@ -1,45 +1,79 @@
 @import "tailwindcss";
 
-/* Sufra — light, appetising, Cairo street-food palette */
+/*
+ * Sufra design system — "Nile & saffron".
+ * A calm, cool neutral base with one deep teal for actions and saffron reserved for live signals.
+ * Customer pages are light; operations screens (kitchen, dispatch, live ops) use the dark console surface.
+ * Token names are kept from v1 (tomato, molokhia, ...) so every page picks up the new palette.
+ */
 @theme {
-  --color-paper: #f3f5ef;      /* sage-tinted page */
+  --color-paper: #f4f5f7;        /* page */
   --color-card: #ffffff;
-  --color-ink: #14201a;        /* text */
-  --color-muted: #5d6b62;
-  --color-line: #dde3d6;
-  --color-tomato: #e5372a;     /* main action */
-  --color-tomato-dark: #c22a1f;
-  --color-molokhia: #2f6b3a;   /* open / success */
-  --color-mustard: #f2b705;    /* busy / highlight */
-  --color-nile: #3b82c4;       /* the river on the map */
-  --font-display: "Bricolage Grotesque", system-ui, sans-serif;
-  --font-sans: "Figtree", system-ui, sans-serif;
+  --color-ink: #0f1728;          /* text */
+  --color-muted: #5c6577;
+  --color-line: #e2e5eb;
+  --color-tomato: #0b5d5e;       /* primary action (deep Nile teal) */
+  --color-tomato-dark: #084849;
+  --color-molokhia: #13795b;     /* open / success */
+  --color-mustard: #e39b0b;      /* saffron: live signals, busy */
+  --color-nile: #2f6fa8;         /* the river on the map */
+  --color-danger: #b4372d;
+  --color-console: #0b1220;      /* dark operations surface */
+  --color-panel: #111a2b;
+  --color-edge: #1f2a3d;
+  --color-fog: #93a0b5;          /* muted text on dark */
+  --font-display: "Schibsted Grotesk", system-ui, sans-serif;
+  --font-sans: "Instrument Sans", system-ui, sans-serif;
 }
 
-html { background: var(--color-paper); color: var(--color-ink); }
-body { font-family: var(--font-sans); font-size: 16px; line-height: 1.55; min-height: 100vh; }
-h1, h2, h3, .display { font-family: var(--font-display); letter-spacing: -0.02em; line-height: 1.05; }
+html { background: var(--color-paper); color: var(--color-ink); -webkit-font-smoothing: antialiased; }
+body { font-family: var(--font-sans); font-size: 15px; line-height: 1.55; min-height: 100vh; }
+h1, h2, h3, .display { font-family: var(--font-display); letter-spacing: -0.018em; line-height: 1.1; }
+h1 { font-weight: 700; }
 .num { font-variant-numeric: tabular-nums; }
-:focus-visible { outline: 3px solid var(--color-mustard); outline-offset: 2px; border-radius: 6px; }
+:focus-visible { outline: 2px solid var(--color-tomato); outline-offset: 2px; border-radius: 6px; }
+::selection { background: #0b5d5e22; }
 
-.btn { display:inline-flex; align-items:center; justify-content:center; gap:.5rem; border-radius:999px; padding:.6rem 1.15rem; font-weight:600; transition: background .15s, transform .05s; }
-.btn:active { transform: translateY(1px); }
+/* Component classes live in the components layer so Tailwind utilities (px-2, w-56, ...) can still override them. */
+@layer components {
+/* buttons: squared-off, quiet until they matter */
+.btn { display:inline-flex; align-items:center; justify-content:center; gap:.5rem; border-radius:.55rem; padding:.55rem 1rem; font-weight:600; font-size:.9rem; line-height:1.3; transition: background .15s, border-color .15s, color .15s; white-space: nowrap; }
 .btn:disabled { opacity:.45; cursor:not-allowed; }
 .btn-primary { background: var(--color-tomato); color: #fff; }
 .btn-primary:hover:not(:disabled) { background: var(--color-tomato-dark); }
-.btn-ghost { border: 1.5px solid var(--color-line); background: #fff; }
-.btn-ghost:hover:not(:disabled) { border-color: var(--color-ink); }
+.btn-ghost { border: 1px solid var(--color-line); background: #fff; color: var(--color-ink); }
+.btn-ghost:hover:not(:disabled) { border-color: #b9c0cc; background: #fafbfc; }
 .btn-dark { background: var(--color-ink); color: #fff; }
-.input { width:100%; background:#fff; border:1.5px solid var(--color-line); border-radius:.8rem; padding:.6rem .85rem; }
-.input:focus { outline:none; border-color: var(--color-ink); }
-.card { background:#fff; border:1px solid var(--color-line); border-radius:1.25rem; }
-.pill { display:inline-flex; align-items:center; gap:.35rem; border-radius:999px; padding:.15rem .6rem; font-size:.8rem; font-weight:600; }
-@keyframes pop { 0% { transform: scale(1); } 40% { transform: scale(1.35); } 100% { transform: scale(1); } }
-.pop { animation: pop .6s ease-out; }
-@keyframes ping-soft { 0% { r: 2.2; opacity: .6; } 100% { r: 5.5; opacity: 0; } }
-@keyframes flash-bg { from { background: #fff3c4; } to { background: transparent; } }
+.btn-dark:hover:not(:disabled) { background: #1d2740; }
+
+.input { width:100%; background:#fff; border:1px solid var(--color-line); border-radius:.55rem; padding:.55rem .8rem; transition: border-color .15s, box-shadow .15s; }
+.input:focus { outline:none; border-color: var(--color-tomato); box-shadow: 0 0 0 3px #0b5d5e1f; }
+
+.card { background:#fff; border:1px solid var(--color-line); border-radius:.85rem; }
+a.card { transition: border-color .15s, box-shadow .15s; }
+a.card:hover { border-color: #c9ced8; box-shadow: 0 6px 20px -12px #0f172840; }
+
+.pill { display:inline-flex; align-items:center; gap:.35rem; border-radius:.4rem; padding:.1rem .45rem; font-size:.75rem; font-weight:600; line-height:1.5; }
+
+/* the dark operations console (kitchen, dispatch, live ops) */
+.console { background: var(--color-console); color: #dde4ee; border-radius: 1rem; border: 1px solid var(--color-edge); }
+.console .panel { background: var(--color-panel); border: 1px solid var(--color-edge); border-radius: .7rem; }
+.console .muted { color: var(--color-fog); }
+.console .btn-ghost { background: transparent; color: #dde4ee; border-color: #2b3850; }
+.console .btn-ghost:hover:not(:disabled) { background: #18233a; border-color: #3a4a66; }
+.console .input { background: var(--color-panel); color: #dde4ee; border-color: var(--color-edge); }
+}
+
+/* motion: only to show that something changed */
+@keyframes pop { 0% { transform: scale(1); } 40% { transform: scale(1.25); } 100% { transform: scale(1); } }
+.pop { animation: pop .5s ease-out; }
+@keyframes ping-soft { 0% { r: 2.2; opacity: .6; } 100% { r: 6; opacity: 0; } }
+@keyframes flash-bg { from { background: #fdf3dc; } to { background: transparent; } }
 .flash { animation: flash-bg 2s ease-out; }
-@media (prefers-reduced-motion: reduce) { .pop, .flash { animation: none; } }
-@keyframes breathe { 0%,100% { opacity: 1; } 50% { opacity: .35; } }
+@keyframes flash-dark { from { background: #2a2410; } to { background: transparent; } }
+.flash-dark { animation: flash-dark 2s ease-out; }
+@keyframes breathe { 0%,100% { opacity: 1; } 50% { opacity: .3; } }
 .live-dot { animation: breathe 1.6s ease-in-out infinite; }
-@media (prefers-reduced-motion: reduce) { .live-dot, .pop { animation: none !important; } }
+@keyframes slide-in { from { opacity: 0; transform: translateY(-6px); } to { opacity: 1; transform: none; } }
+.slide-in { animation: slide-in .35s ease-out; }
+@media (prefers-reduced-motion: reduce) { .pop, .flash, .flash-dark, .live-dot, .slide-in { animation: none !important; } }

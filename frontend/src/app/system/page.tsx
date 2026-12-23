@@ -44,10 +44,10 @@ export default function SystemPage() {
   return (
     <div>
       <PageHeader title="System status" intro={`Every request goes through the API gateway at ${gatewayUrl}. This page asks it to ping each microservice every 10 seconds, which also wakes sleeping free instances.`}>
-        {status ? <p className="display text-4xl font-extrabold"><span className={status.healthy ? 'text-molokhia' : 'text-[#8a6300]'}>{status.up}/{status.total}</span> up</p> : null}
+        {status ? <p className="display text-4xl font-bold"><span className={status.healthy ? 'text-molokhia' : 'text-[#8a6300]'}>{status.up}/{status.total}</span> up</p> : null}
       </PageHeader>
       {error ? <p className="mb-6 text-tomato">{error}</p> : null}
-      <div className="overflow-x-auto rounded-2xl border border-line bg-white">
+      <div className="overflow-x-auto rounded-xl border border-line bg-white">
         <table className="w-full text-left">
           <thead className="bg-paper text-sm text-muted">
             <tr><th className="p-3">Service</th><th className="p-3">Owner</th><th className="p-3">Database</th><th className="p-3">Real-time</th><th className="p-3 text-right">Latency</th></tr>

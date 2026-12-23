@@ -59,43 +59,63 @@ function Dispatch() {
 
   const active = Object.values(trips).filter((t: any) => t.position);
   const idle = couriers.filter((c) => !active.some((t: any) => t.courierId === c.id));
+  const available = idle.filter((c) => c.status === 'available');
   return (
-    <div className="grid gap-8 lg:grid-cols-[1.4fr_1fr]">
-      <div className="card relative aspect-square p-2">
-        <CityMap
-          restaurants={restaurants.map((r) => ({ slug: r.slug, name: r.name, emoji: r.emoji, status: r.status, location: r.location }))}
-          couriers={[
-            ...idle.map((c) => ({ id: c.id, name: c.name, position: c.position, color: '#9aa59d', vehicle: c.vehicle })),
-            ...active.map((t: any) => ({ id: t.courierId, name: t.courierName, position: t.position, color: t.color, vehicle: t.vehicle, label: t.courierName?.split(' ')[0] })),
-          ]}
-          showLabels={false}
-        />
-        <span className={`pill absolute right-4 top-4 ${live ? 'bg-[#e3f1e5] text-molokhia' : 'bg-paper text-muted'}`}>
-          <span className={`h-2 w-2 rounded-full ${live ? 'bg-molokhia live-dot' : 'bg-muted'}`} />{live ? `Live, ${active.length} on the road` : 'Connecting…'}
+    <div className="console overflow-hidden">
+      <div className="flex flex-wrap items-center gap-x-8 gap-y-2 border-b border-edge px-5 py-3 text-[13px]">
+        <span className="flex items-center gap-2 font-medium">
+          <span className={`h-2 w-2 rounded-full ${live ? 'live-dot bg-mustard' : 'bg-fog'}`} />
+          {live ? 'Fleet socket connected' : 'Connecting to the fleet socket…'}
         </span>
+        <span className="muted">On the road <b className="num ml-1 text-white">{active.length}</b></span>
+        <span className="muted">Available <b className="num ml-1 text-white">{available.length}</b></span>
+        <span className="muted">Fleet <b className="num ml-1 text-white">{couriers.length}</b></span>
+        <span className="muted ml-auto">WebSocket room <code className="text-white">fleet</code> on /ws/tracking</span>
       </div>
-      <aside className="space-y-6">
-        <section>
-          <h2 className="mb-2 text-2xl font-bold">On the road</h2>
-          <ul className="space-y-2">
-            {active.map((t: any) => {
-              const job = jobs.find((j) => j.orderId === t.orderId);
-              return (
-                <li key={t.orderId} className="card flex items-center gap-3 p-3">
-                  <span className="h-3 w-3 rounded-full" style={{ background: t.color }} />
-                  <span className="flex-1"><b>{t.courierName}</b> <span className="text-muted">{job ? `#${job.orderCode}, ${job.restaurantName} → ${job.area}` : ''}</span><br /><span className="text-sm">{PHASE[t.phase]}, {t.progress}%</span></span>
-                  {t.phase !== 'arrived' ? <button className="btn btn-ghost text-xs" onClick={() => complete(t.orderId)}>Complete</button> : null}
-                </li>
-              );
-            })}
-            {!active.length ? <li className="text-muted">No deliveries right now. Mark an order ready on the kitchen board to dispatch a courier.</li> : null}
-          </ul>
-        </section>
-        <section>
-          <h2 className="mb-2 text-2xl font-bold">Waiting for a job</h2>
-          <p className="text-muted">{idle.filter((c) => c.status === 'available').map((c) => c.name.split(' ')[0]).join(', ') || 'Everyone is busy.'}</p>
-        </section>
-      </aside>
+      <div className="grid lg:grid-cols-[minmax(0,1.45fr)_minmax(0,1fr)]">
+        <div className="aspect-square border-edge lg:border-r">
+          <CityMap
+            theme="dark"
+            restaurants={restaurants.map((r) => ({ slug: r.slug, name: r.name, status: r.status, location: r.location }))}
+            couriers={[
+              ...idle.map((c) => ({ id: c.id, name: c.name, position: c.position, color: '#56657e', vehicle: c.vehicle, busy: false })),
+              ...active.map((t: any) => ({ id: t.courierId, name: t.courierName, position: t.position, color: t.color, vehicle: t.vehicle, label: t.courierName?.split(' ')[0] })),
+            ]}
+          />
+        </div>
+        <aside className="space-y-6 p-5">
+          <section>
+            <h2 className="mb-3 text-[15px] font-semibold text-white">On the road</h2>
+            <ul className="space-y-2">
+              {active.map((t: any) => {
+                const job = jobs.find((j) => j.orderId === t.orderId);
+                return (
+                  <li key={t.orderId} className="panel p-3">
+                    <div className="flex items-center gap-3">
+                      <span className="h-2.5 w-2.5 rounded-full" style={{ background: t.color }} />
+                      <span className="flex-1 text-[14px]"><b className="text-white">{t.courierName}</b> <span className="muted">{job ? `#${job.orderCode}` : ''}</span></span>
+                      {t.phase !== 'arrived' ? <button className="btn btn-ghost px-2.5 py-1 text-xs" onClick={() => complete(t.orderId)}>Complete</button> : null}
+                    </div>
+                    {job ? <p className="muted mt-1 pl-5 text-[13px]">{job.restaurantName} to {job.area}</p> : null}
+                    <div className="mt-2 flex items-center gap-3 pl-5">
+                      <span className="h-1 flex-1 overflow-hidden rounded-full bg-edge"><span className="block h-full rounded-full bg-mustard transition-all duration-500" style={{ width: `${t.progress}%` }} /></span>
+                      <span className="num muted w-28 text-right text-xs">{PHASE[t.phase]}, {t.progress}%</span>
+                    </div>
+                  </li>
+                );
+              })}
+              {!active.length ? <li className="panel muted p-4 text-[14px]">No deliveries right now. Mark an order ready on the kitchen board to dispatch the nearest courier.</li> : null}
+            </ul>
+          </section>
+          <section>
+            <h2 className="mb-3 text-[15px] font-semibold text-white">Waiting for a job</h2>
+            <div className="flex flex-wrap gap-1.5">
+              {available.map((c) => <span key={c.id} className="rounded-md border border-edge px-2 py-1 text-[13px]">{c.name.split(' ')[0]}</span>)}
+              {!available.length ? <span className="muted text-[14px]">Everyone is busy.</span> : null}
+            </div>
+          </section>
+        </aside>
+      </div>
     </div>
   );
 }

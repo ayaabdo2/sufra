@@ -89,7 +89,7 @@ export function ReviewsLive({ slug, initialFeed, initialSummary }: { slug: strin
     <div className="mt-8 grid gap-10 lg:grid-cols-[1fr_2fr]">
       <aside className="self-start lg:sticky lg:top-24">
         <div className="card p-6">
-          <p className="num display text-7xl font-extrabold">{total ? summary.average.toFixed(1) : '—'}</p>
+          <p className="num display text-5xl font-bold">{total ? summary.average.toFixed(1) : '—'}</p>
           <Stars value={summary?.average ?? 0} size="text-2xl" />
           <p className="mt-1 text-muted">{total} review{total === 1 ? '' : 's'}</p>
           <div className="mt-4 space-y-1.5">

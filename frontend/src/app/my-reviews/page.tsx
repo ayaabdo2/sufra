@@ -15,7 +15,7 @@ function StarInput({ label, value, onChange }: { label: string; value: number; o
       <span className="w-20 text-sm text-muted">{label}</span>
       <div role="radiogroup" aria-label={label} className="flex">
         {[1, 2, 3, 4, 5].map((n) => (
-          <button key={n} type="button" role="radio" aria-checked={value === n} aria-label={`${n} stars`} onClick={() => onChange(n)} className="px-0.5 text-3xl leading-none" style={{ color: n <= value ? '#f2b705' : '#d9ded5' }}>★</button>
+          <button key={n} type="button" role="radio" aria-checked={value === n} aria-label={`${n} stars`} onClick={() => onChange(n)} className="px-0.5 text-3xl leading-none" style={{ color: n <= value ? '#e39b0b' : '#d8dce3' }}>★</button>
         ))}
       </div>
     </div>

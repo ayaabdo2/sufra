@@ -6,6 +6,7 @@ import { RequireLogin } from '@/components/RequireLogin';
 import { StatusPill } from '@/components/StatusPill';
 import { useToast } from '@/components/Toasts';
 import { api } from '@/lib/api';
+import { Mark } from '@/components/Mark';
 
 /** MEMBER 1 — CSR control panel: staff open/close restaurants or set them busy. Every change is pushed over SSE. */
 function Control() {
@@ -25,10 +26,10 @@ function Control() {
     }
   };
   return (
-    <ul className="divide-y divide-line rounded-2xl border border-line bg-white">
+    <ul className="divide-y divide-line rounded-xl border border-line bg-white">
       {list.map((r) => (
         <li key={r.slug} className="flex flex-wrap items-center gap-4 p-4">
-          <span className="text-3xl">{r.emoji}</span>
+          <Mark name={r.name} color={r.color} size={40} />
           <span className="min-w-48 flex-1"><b>{r.name}</b><span className="block text-sm text-muted">{r.activeOrders} active orders · ETA {r.etaLabel} · {r.manualStatus ? 'set by staff' : 'automatic'}</span></span>
           <StatusPill status={r.status} />
           <div className="flex gap-1">

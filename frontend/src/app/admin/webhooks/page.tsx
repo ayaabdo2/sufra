@@ -24,7 +24,7 @@ function Inspector() {
     setTimeout(load, 800);
   };
   return (
-    <div className="overflow-x-auto rounded-2xl border border-line bg-white">
+    <div className="overflow-x-auto rounded-xl border border-line bg-white">
       <table className="w-full text-left text-sm">
         <thead className="bg-paper text-muted"><tr><th className="p-3">When</th><th className="p-3">Direction</th><th className="p-3">Event</th><th className="p-3">Receiver</th><th className="p-3">Result</th><th className="p-3" /></tr></thead>
         <tbody className="divide-y divide-line">
